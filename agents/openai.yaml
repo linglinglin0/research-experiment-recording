@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Experiment Recording"
+  short_description: "Maintain reproducible experiment logs in experiments/"
+  default_prompt: "Use $research-experiment-recording to document this analysis in the projects experiments/ records."
