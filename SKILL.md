@@ -1,119 +1,81 @@
 ---
 name: research-experiment-recording
-description: Maintain structured, reproducible experiment records in this repository's `experiments/` tree. Use when Codex needs to create a new experiment entry, update `experiments/index.md`, write or revise `report.md` and `artifacts.md`, backfill conclusions from finished analysis work, or enforce the project's experiment logging conventions during scientific debugging, validation, and root-cause analysis.
+description: Maintain low-token, reproducible experiment records in this repository's `experiments/` tree. Use when Codex needs to create or update an experiment entry, backfill completed analysis into `index.md`, `report.md`, and `artifacts.md`, or keep scientific debugging records structured for AI reuse and later reconstruction.
 ---
 
 # Research Experiment Recording
 
-Maintain experiment records as durable research artifacts, not as chat summaries.
+Treat experiment records as compact machine-readable research state, not chat summaries.
 
-## Read The Project Conventions First
+## Read First
 
-Read these files before writing or editing any experiment record:
+Open only these files before writing:
 
 - `experiments/README.md`
-- `experiments/index.md`
 - `experiments/_template/report.md`
 - `experiments/_template/artifacts.md`
 
-If the repository already contains a completed experiment entry close to the current task, read it as a style and structure reference. In this project, `experiments/2026-05-09_kurpf_dpr_mismatch_root_cause/` is the first canonical example.
+Read `experiments/index.md` only when deciding whether to create a new entry or update an existing one.
+Use [`references/quality-bar.md`](./references/quality-bar.md) only as a final checklist.
 
-Use [`references/quality-bar.md`](./references/quality-bar.md) when you need the section-by-section checklist.
+## Protocol
 
-## Follow This Workflow
+1. Decide `new entry` vs `update existing entry`.
+2. Inspect evidence before writing: outputs, inputs, scripts, definitions, repo state.
+3. Keep these three artifacts aligned:
+   - `experiments/index.md`
+   - `experiments/<entry>/report.md`
+   - `experiments/<entry>/artifacts.md`
+4. Fill templates directly. Do not restate the template schema in prose.
+5. Update `index.md` last.
 
-### 1. Ground The Record In Evidence
+## Required Content
 
-Inspect the actual sources before writing:
+`report.md` must contain:
 
-- result directories such as `data/.../run_summary.json`
-- scripts that produced the outputs
-- input datasets, metadata files, and paper/manual definitions
-- current repository state if code changes matter
+- `Question`
+- `Standard`
+- `Hypotheses`
+- `Checks`
+- `Findings`
+- `Ruled Out`
+- `Best Current Explanation`
+- `Open Questions`
+- `Next Step`
 
-Do not write vague statements like "results looked better" or "matching improved" without a concrete statistic, example, or file path.
+`artifacts.md` must contain:
 
-### 2. Decide Whether This Is A New Entry Or An Update
+- `Repo State`
+- `Inputs`
+- `Outputs`
+- `Scripts`
+- `Environment`
+- `Representative Cases`
 
-Create a new dated directory under `experiments/` when the work answers a new question or starts a new hypothesis thread.
+`index.md` rows stay one line: date, slug, status, question, key result, next step.
 
-Update an existing experiment directory when the work continues the same question and should stay in the same chronology.
+Use `YYYY-MM-DD_<topic_slug>` for entry names.
 
-Use the naming pattern `YYYY-MM-DD_<topic_slug>`.
+## Rules
 
-### 3. Keep The Three Core Artifacts In Sync
+- Use relative paths.
+- Use absolute dates.
+- Keep findings evidence-backed.
+- Separate observations from interpretation.
+- Keep unresolved items explicit.
+- Leave large outputs in `data/`; record links only.
 
-Maintain these files together:
-
-- `experiments/index.md`
-- `experiments/<entry>/report.md`
-- `experiments/<entry>/artifacts.md`
-
-If one changes, check whether the other two should change as well.
-
-### 4. Write `report.md` As The Scientific Narrative
-
-Use `report.md` to explain:
-
-- the question
-- the governing definition or paper standard
-- the hypotheses that were tested
-- what was checked
-- what the numbers show
-- what explanations were ruled out
-- the current best explanation
-- what remains unresolved
-- what should happen next
-
-Prefer short evidence-backed sections over long prose. Use explicit dates and concrete quantities.
-
-### 5. Write `artifacts.md` As The Reproduction Map
-
-Use `artifacts.md` to capture:
-
-- branch and commit information, or how it was recovered if `git` is unavailable from shell
-- input datasets and reference documents
-- output directories and subset files
-- scripts used
-- environment details that affect reproducibility
-- representative samples or edge cases
-
-Record paths so another agent can reopen the evidence without reconstructing the investigation from chat history.
-
-### 6. Update `index.md` Last
-
-Keep the index row short. It should answer:
-
-- what question this entry addresses
-- current status
-- strongest one-line result
-- next action
-
-Link the row to both `report.md` and `artifacts.md`.
-
-## Apply These Writing Rules
-
-- Write in a factual research tone.
-- Prefer relative Markdown links inside the repository.
-- Use absolute dates, not "today" or "yesterday".
-- Make every load-bearing conclusion traceable to a file or a computed number.
-- Keep hypotheses and confirmed findings separate.
-- Preserve unresolved questions; do not overwrite uncertainty with forced certainty.
-
-## Avoid These Failure Modes
+## Avoid
 
 - Do not leave conclusions only in chat.
-- Do not invent values that were not checked.
-- Do not summarize a run without naming the output directory or file.
-- Do not create a new record structure per experiment; follow the repository templates.
-- Do not bury the root conclusion after pages of setup.
+- Do not invent values.
+- Do not create ad hoc section names.
+- Do not write long narrative when a table or list is enough.
 
-## Completion Check
+## Finish Check
 
-Before finishing, verify all of the following:
-
-1. `report.md` can be read without chat context.
-2. `artifacts.md` is sufficient to reopen the evidence chain.
-3. `index.md` points to the correct entry.
+1. `report.md` is readable without chat history.
+2. `artifacts.md` is enough to reopen the evidence chain.
+3. `index.md` points to the right entry.
 4. Key links resolve.
-5. Any numbers in the summary match the inspected files.
+5. Numbers in summaries match inspected files.
